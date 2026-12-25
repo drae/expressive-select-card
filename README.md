@@ -1,6 +1,6 @@
 # Expressive Select Card
 
-A slim dropdown card for Home Assistant, made to sit among [expressive-slider-card](https://github.com/drae/expressive-slider-card) rows. The arrow is a separate piece, and the open menu joins onto the field. The card fills whatever width it is given.
+A slim dropdown card for Home Assistant, made to sit among [expressive-slider-card](https://github.com/drae/expressive-slider-card) rows. The arrow is a separate piece, and the open menu joins onto the field. The name sits beside the field, and stacked fields line up. When the card is narrower than 240px, such as two to a row on a phone, the name goes above.
 
 It is a single plain JavaScript file with no dependencies, and works with `select` and `input_select` entities.
 
@@ -30,7 +30,7 @@ name: Wake word
 | Key | Default | Description |
 | --- | --- | --- |
 | `entity` | required | A `select` or `input_select` entity. |
-| `name` | entity name | The text above the field. Tapping it opens the entity's details. |
+| `name` | entity name | The text beside the field. Tapping it opens the entity's details. |
 
 Options are shown with Home Assistant's own translations. A choice shows at once, and goes back if the entity doesn't take it within 5 seconds.
 

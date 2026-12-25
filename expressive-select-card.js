@@ -10,9 +10,11 @@
  *   entity: select.kitchen_wake_word
  *   name: Wake word            # optional; defaults to the entity's name
  *
+ * The name sits beside the field, or above it when the card is narrower than 240px.
+ *
  * Theme variable: --expressive-select-on, the chosen item's colour.
  */
-const VERSION = "0.1.0";
+const VERSION = "0.2.0";
 const DOMAINS = ["select", "input_select"];
 const PENDING_MS = 5000; // a choice is shown until the entity reports it, or this long
 const MENU_MAX_PX = 248;
@@ -24,16 +26,19 @@ const HOVER = "color-mix(in srgb, var(--primary-text-color) 8%, transparent)";
 
 const CSS_TEXT = `
   :host { display: block; }
-  ha-card { background: none; border: none; box-shadow: none; padding: 4px 0 8px; overflow: visible; }
+  ha-card { background: none; border: none; box-shadow: none; padding: 4px 0; overflow: visible; }
+  .wrap { container-type: inline-size; }
+  .row { display: flex; align-items: center; gap: 16px; }
   button { border: 0; margin: 0; background: none; color: var(--primary-text-color); text-align: left; cursor: pointer;
            font: 400 14px var(--ha-font-family-body, inherit); -webkit-tap-highlight-color: transparent; }
-  .name { display: block; width: fit-content; max-width: 100%; margin-bottom: 8px; font-size: 14px; font-weight: 400;
-          color: var(--primary-text-color); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .field { position: relative; display: flex; gap: 2px; width: 100%; height: 40px; padding: 0; outline: none; }
+  .name { flex: 1; min-width: 0; font-size: 14px; font-weight: 400; line-height: 1.2; overflow-wrap: break-word;
+          color: var(--primary-text-color); cursor: pointer; }
+  /* A fixed share, so stacked fields line up whatever their names. */
+  .field { position: relative; display: flex; flex: none; gap: 2px; width: 65%; height: 40px; padding: 0; outline: none; }
   .field::after { content: ""; position: absolute; inset: -4px 0; } /* 48px touch target */
   .field:disabled { opacity: .5; cursor: default; }
   .value, .arrow { display: flex; align-items: center; background: ${TILE}; }
-  .value { flex: 1; min-width: 0; padding: 0 16px; border-radius: 16px 4px 4px 16px; }
+  .value { flex: 1; min-width: 0; padding: 0 8px 0 16px; border-radius: 16px 4px 4px 16px; }
   .value span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .arrow { flex: none; width: 40px; justify-content: center; border-radius: 4px 16px 16px 4px; --mdc-icon-size: 20px; }
   .arrow ha-icon { display: flex; opacity: .7; transition: rotate 200ms; }
@@ -57,6 +62,11 @@ const CSS_TEXT = `
   .menu button:hover { background: ${HOVER}; }
   .menu button[aria-selected="true"] { background: var(--expressive-select-on, rgb(90, 125, 77)); color: #fff; }
   .menu button:focus-visible { outline: 2px solid var(--primary-color); outline-offset: -2px; }
+  @container (max-width: 239px) {
+    .row { display: block; }
+    .name { width: fit-content; max-width: 100%; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .field { width: 100%; }
+  }
   @keyframes fade { from { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .menu { animation: none; } .arrow ha-icon { transition: none; } }
 `;
@@ -64,10 +74,9 @@ const CSS_TEXT = `
 const HTML = `
   <style>${CSS_TEXT}</style>
   <ha-card>
-    <span class="name"></span>
-    <button class="field" type="button" aria-haspopup="listbox" aria-expanded="false">
+    <div class="wrap"><div class="row"><span class="name"></span><button class="field" type="button" aria-haspopup="listbox" aria-expanded="false">
       <span class="value"><span></span></span><span class="arrow"><ha-icon icon="mdi:chevron-down"></ha-icon></span>
-    </button>
+    </button></div></div>
     <div class="menu" role="listbox" popover="manual"></div>
   </ha-card>`;
 
