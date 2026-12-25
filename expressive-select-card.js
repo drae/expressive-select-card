@@ -9,12 +9,14 @@
  *   type: custom:expressive-select-card
  *   entity: select.kitchen_wake_word
  *   name: Wake word            # optional; defaults to the entity's name
+ *   labels:                    # optional; shorter text for some options, keyed by the option itself
+ *     Moderately sensitive: Moderate
  *
  * The name sits beside the field, or above it when the card is narrower than 240px.
  *
  * Theme variable: --expressive-select-on, the chosen item's colour.
  */
-const VERSION = "0.2.0";
+const VERSION = "0.3.0";
 const DOMAINS = ["select", "input_select"];
 const PENDING_MS = 5000; // a choice is shown until the entity reports it, or this long
 const MENU_MAX_PX = 248;
@@ -90,6 +92,7 @@ class ExpressiveSelectCard extends HTMLElement {
       schema: [
         { name: "entity", required: true, selector: { entity: { domain: DOMAINS } } },
         { name: "name", selector: { text: {} } },
+        { name: "labels", selector: { object: {} } },
       ],
     };
   }
@@ -160,7 +163,7 @@ class ExpressiveSelectCard extends HTMLElement {
   }
 
   _label(option) {
-    return this._hass.formatEntityState?.(this._stateObj, option) ?? option;
+    return this._config.labels?.[option] ?? this._hass.formatEntityState?.(this._stateObj, option) ?? option;
   }
 
   _render() {

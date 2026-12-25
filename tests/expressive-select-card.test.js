@@ -37,6 +37,11 @@ const throws = (cfg) => { try { mk(cfg); return false; } catch { return true; } 
   ok(q(a, ".name").textContent === "Wake" && value(a) === "Jarvis", "entity name and value shown");
   ok(q(mk({ entity: "select.wake", name: "Word" }), ".name").textContent === "Word", "name option");
 
+  const short = mk({ entity: "input_select.mode", labels: { Day: "D" } });
+  q(short, ".field").click();
+  ok(value(short) === "D" && items(short).map((b) => b.textContent).join() === "D,Night" && items(short)[0].value === "Day", "labels shorten the text, not the option");
+  q(short, ".field").click();
+
   q(a, ".field").click();
   ok(isOpen(a) && items(a).map((b) => b.textContent).join() === "No wake word,Jarvis,Alexa", "opens with translated options");
   ok(a.shadowRoot.activeElement?.value === "Jarvis" && a.shadowRoot.activeElement.getAttribute("aria-selected") === "true", "the chosen item is marked and focused");

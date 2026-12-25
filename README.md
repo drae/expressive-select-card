@@ -31,8 +31,9 @@ name: Wake word
 | --- | --- | --- |
 | `entity` | required | A `select` or `input_select` entity. |
 | `name` | entity name | The text beside the field. Tapping it opens the entity's details. |
+| `labels` | none | Text to show in place of some options, such as `Moderately sensitive: Moderate`. The keys are the options as the entity lists them. |
 
-Options are shown with Home Assistant's own translations. A choice shows at once, and goes back if the entity doesn't take it within 5 seconds.
+Options without a label are shown with Home Assistant's own translations. A choice shows at once, and goes back if the entity doesn't take it within 5 seconds.
 
 Keyboard: the up and down arrows open the menu and move through it, Home and End jump to the ends, Enter chooses, and Escape closes the menu.
 
