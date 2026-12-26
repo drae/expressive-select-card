@@ -9,6 +9,7 @@
  *   type: custom:expressive-select-card
  *   entity: select.kitchen_wake_word
  *   name: Wake word            # optional; defaults to the entity's name
+ *   show_name: false           # optional; the field alone, across the full width
  *   labels:                    # optional; shorter text for some options, keyed by the option itself
  *     Moderately sensitive: Moderate
  *
@@ -16,7 +17,7 @@
  *
  * Theme variable: --expressive-select-on, the chosen item's colour.
  */
-const VERSION = "0.3.0";
+const VERSION = "0.4.0";
 const DOMAINS = ["select", "input_select"];
 const PENDING_MS = 5000; // a choice is shown until the entity reports it, or this long
 const MENU_MAX_PX = 248;
@@ -64,6 +65,8 @@ const CSS_TEXT = `
   .menu button:hover { background: ${HOVER}; }
   .menu button[aria-selected="true"] { background: var(--expressive-select-on, rgb(90, 125, 77)); color: #fff; }
   .menu button:focus-visible { outline: 2px solid var(--primary-color); outline-offset: -2px; }
+  .name[hidden] { display: none; }
+  .name[hidden] + .field { width: 100%; }
   @container (max-width: 239px) {
     .row { display: block; }
     .name { width: fit-content; max-width: 100%; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -92,6 +95,7 @@ class ExpressiveSelectCard extends HTMLElement {
       schema: [
         { name: "entity", required: true, selector: { entity: { domain: DOMAINS } } },
         { name: "name", selector: { text: {} } },
+        { name: "show_name", default: true, selector: { boolean: {} } },
         { name: "labels", selector: { object: {} } },
       ],
     };
@@ -173,6 +177,7 @@ class ExpressiveSelectCard extends HTMLElement {
     const text = s ? this._label(current) : "Entity not found";
     const disabled = !s || s.state === "unavailable" || !this._options.length;
     this._nameEl.textContent = name;
+    this._nameEl.hidden = this._config.show_name === false;
     this._valueEl.textContent = text;
     this._field.disabled = disabled;
     this._field.setAttribute("aria-label", `${name}: ${text}`);

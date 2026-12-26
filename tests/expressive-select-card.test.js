@@ -114,6 +114,10 @@ const throws = (cfg) => { try { mk(cfg); return false; } catch { return true; } 
   ok(q(g, ".field").disabled && !isOpen(g) && value(g) === "Unavailable", "unavailable: disabled");
   ok(q(mk({ entity: "select.none" }), ".field").disabled, "missing entity: disabled");
 
+  ok(!q(a, ".name").hidden, "name shown by default");
+  const bare = mk({ entity: "input_select.mode", name: "Hour", show_name: false });
+  ok(q(bare, ".name").hidden && q(bare, ".field").getAttribute("aria-label").startsWith("Hour: "), "show_name: false hides the name but keeps it for screen readers");
+
   let info;
   a.addEventListener("hass-more-info", (e) => (info = e.detail.entityId));
   q(a, ".name").click();
